@@ -1,0 +1,4 @@
+experiment	files path
+control2_1	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\woOuts\control2_1\data\control2_1_q_d2A_lowerNormV.tsv
+control3_2	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\woOuts\control3_2\data\control3_2_q_d2A_lowerNormV.tsv
+control4_3	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\woOuts\control4_3\data\control4_3_q_d2A_lowerNormV.tsv
