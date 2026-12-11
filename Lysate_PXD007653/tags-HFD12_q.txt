@@ -1,0 +1,4 @@
+experiment	files path
+HFD12_1_1	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\HFD12_1_1\data\HFD12_1_1_q2A_lowerNormV.tsv
+HFD12_2_2	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\HFD12_2_2\data\HFD12_2_2_q2A_lowerNormV.tsv
+HFD12_4_3	C:\1A-Toledo\docencia\TFGs\NAFLDporHFD\Krahmer_lisado\15_quant_reanalisis\HFD12_4_3\data\HFD12_4_3_q2A_lowerNormV.tsv
