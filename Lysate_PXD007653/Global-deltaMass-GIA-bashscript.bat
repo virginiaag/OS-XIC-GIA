@@ -1,6 +1,6 @@
 cls
 set programFolder="%~1"
-C:
+%~d1
 cd %programFolder%
 
 REM echo *** General options ***
@@ -67,19 +67,6 @@ REM for %%i in (HFD12_1_1	HFD12_2_2	HFD12_4_3	HFD3_2_1	HFD3_3_2	HFD3_4_3	control
 	REM start /affinity FFF "CALCULATION_%%i" cmd.exe /K "(%sanxots2p_in_outs% & %sanxotp2q_in_outs% & %sanxotq2c_in_outs% & %sanxotq2A% & %sanxotq_p2A%)"
 	REM )
 
-REM set aljamiaq_pData=%aljamia% -x"%%i_p2q_inOuts_lowerNormV.tsv" -p"%BaseFolder%\woOuts\%%i\data" -o"%%i_q_p_Data.xls" -aq_p_Data -i "[idinf]" -j"[X'inf]" -k"[Vinf]" -F"[X'inf]!=0" -R1
-REM set sanxotq_p2d_in_outs=%sanxot% -a%%i_q_p2d_inOuts -d"%%i_q_p_Data.xls" -p"%BaseFolder%\woOuts\%%i\data" -r"%BaseFolder%\woOuts\%%i\additional_data\%%i_p2d_Rels.xls" -g -o"%%i_q_d.xls"
-REM set sanxotsieveq_pd=%sanxotsieve% -a%%i_q_p2dOuts -p"%BaseFolder%\woOuts\%%i\data" -d"%%i_q_p_Data.xls" -r"%BaseFolder%\woOuts\%%i\additional_data\%%i_p2d_Rels.xls" -f0.01 -V"%%i_q_p2d_inOuts_infoFile.txt"
-REM set sanxotq_p2d_no_outs=%sanxot% -a%%i_q_p2d_noOuts -p"%BaseFolder%\woOuts\%%i\data" -d"%%i_q_p_Data.xls" -r"%BaseFolder%\woOuts\%%i\data\%%i_q_p2dOuts_tagged.tsv" -o"%%i_q_d.xls" -g -V"%%i_q_p2d_inOuts_infoFile.txt" -f --tags=!out
-REM set aljamiaq_dData=%aljamia% -x"%%i_q_d.xls" -p"%BaseFolder%\woOuts\%%i\data" -o"%%i_q_d_Data.xls" -aq_d_Data -i"[idsup]" -j"[Xsup]" -k"[Vsup]" -F"[Xsup]!=0" -R1
-REM set sanxotq_d2A=%sanxot% -a%%i_q_d2A -d"%%i_q_d_Data.xls" -p"%BaseFolder%\woOuts\%%i\data" -C -g
-
-REM for %%i in (HFD12_1_1	HFD12_2_2	HFD12_4_3	HFD3_2_1	HFD3_3_2	HFD3_4_3	control2_1	control3_2	control4_3) do (
-		REM if not exist %BaseFolder%\woOuts\%%i\additional_data md %BaseFolder%\woOuts\%%i\additional_data
-		REM if not exist %BaseFolder%\woOuts\%%i\data md %BaseFolder%\woOuts\%%i\data
-	REM start /affinity FFF "CALCULATION_%%i" cmd.exe /K "(%aljamiaq_pData% & %sanxotq_p2d_in_outs% & %sanxotsieveq_pd% & %sanxotq_p2d_no_outs% & %aljamiaq_dData% & %sanxotq_d2A%)"
-	REM )
-
 REM set cardenio_q=%cardenio% -a%%i_q -p%RepFolder% -t"%BaseFolder%\woOuts\tags-%%i_q.txt"
 REM set sanxot_q2Q=%sanxot% -p%RepFolder% -d"%%i_q_newData.txt" -r"%%i_q_newRels.txt" -a%%i_q2Q_varN_inOuts -g  
 REM set sanxot_Q2c=%sanxot% -p%RepFolder% -d"%%i_q2Q_varN_inOuts_higherLevel.tsv" -r%Q2CRelationFile% -a%%i_Q2c -g 
@@ -88,15 +75,6 @@ REM set sanxot_Q2A=%sanxot% -p%RepFolder% -d"%%i_q2Q_varN_inOuts_higherLevel.tsv
 REM for %%i in (HFD12 HFD3 control HFD) do (
 		REM if not exist %BaseFolder%\woOuts\%RepFolder% md %BaseFolder%\woOuts\%RepFolder%
 	REM start /affinity FFF "CALCULATION_%%i" cmd.exe /K "(%cardenio_q% & %sanxot_q2Q% & %sanxot_Q2c% & %sanxot_Q2A%)"
-	REM )
-
-REM set cardenio_q_d=%cardenio% -a%%i_q_d -p%RepFolder% -t"%BaseFolder%\woOuts\tags-%%i_q_d.txt"
-REM set sanxotq_d2D=%sanxot% -p%RepFolder% -d"%%i_q_d_newData.txt" -r"%%i_q_d_newRels.txt" -a%%i_q_d2D_varN_inOuts -g 
-REM set sanxotq_D2A=%sanxot% -p%RepFolder% -d"%%i_q_d2D_varN_inOuts_higherLevel.tsv" -C -a%%i_q_D2A -g
-
-REM for %%i in (HFD12 HFD3 control HFD) do (
-		REM if not exist %BaseFolder%\woOuts\%RepFolder% md %BaseFolder%\woOuts\%RepFolder%
-	REM start /affinity FFF "CALCULATION_%%i" cmd.exe /K "(%cardenio_q_d% & %sanxotq_d2D% & %sanxotq_D2A%)"
 	REM )
 
 REM #############################################
@@ -114,14 +92,6 @@ REM for %%i in (HFD12vsC HFD3vsC HFDvsC) do (
 		REM if not exist %BaseFolder%\woOuts\%RepFolder% md %BaseFolder%\woOuts\%RepFolder%
 	REM start /affinity 7FF "CALCULATION_%%i" cmd.exe /K "(%sanxotQ2C_inOuts% & %sanxotsieveQ2C% & %sanxotQ2C_NoOuts% & %sanxotC2A% &%sanxotQ2A% &%sanxotSqueezer5% &%sanson5%& %sanxotgauss5%)"
 	REM )
-
-REM REM REM HFD12vscontrol for averaged protein normalized PTM levels
-REM set sanxotq_D2A=%sanxot% -a%%i_q_D2A -p%RepFolder% -d"%%i-proteome_q_d.txt" -C -g
-
-REM REM for %%i in (HFD12vsC HFD3vsC HFDvsC) do (
-		REM REM if not exist %BaseFolder%\woOuts\%RepFolder% md %BaseFolder%\woOuts\%RepFolder%
-	REM REM start /affinity 7FF "CALCULATION_%%i" cmd.exe /K "(%sanxotq_D2A%)"
-	REM REM )
 
 
  
