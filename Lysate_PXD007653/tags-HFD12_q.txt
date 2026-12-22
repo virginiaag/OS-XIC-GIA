@@ -1,4 +1,4 @@
 experiment	files path
-HFD12_1_1	path\to\data\HFD12_1_1_q2A_lowerNormV.tsv
-HFD12_2_2	path\to\data\HFD12_2_2_q2A_lowerNormV.tsv
-HFD12_4_3	path\to\data\HFD12_4_3_q2A_lowerNormV.tsv
+HFD12_1_1	path\to\HFD12_1_1\data\HFD12_1_1_q2A_lowerNormV.tsv
+HFD12_2_2	path\to\HFD12_2_2\data\HFD12_2_2_q2A_lowerNormV.tsv
+HFD12_4_3	path\to\HFD12_4_3\data\HFD12_4_3_q2A_lowerNormV.tsv
